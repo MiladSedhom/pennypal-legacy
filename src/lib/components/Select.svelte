@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { preventDefault } from 'svelte/legacy';
+	import { preventDefault } from 'svelte/legacy'
 
 	import { clickOutside, focusOutside, scrollAction } from '$lib/actions'
 	import { offset, flip, shift } from 'svelte-floating-ui/dom'
@@ -7,13 +7,13 @@
 	import { tick } from 'svelte'
 
 	interface Props {
-		options: { label: string; value: string }[];
-		multiple?: boolean;
-		value?: string[] | string;
-		placeholder?: string | undefined;
-		onSelect?: Function | null;
-		name?: string | null;
-		id?: string | null;
+		options: { label: string; value: string }[]
+		multiple?: boolean
+		value?: string[] | string
+		placeholder?: string | undefined
+		onSelect?: Function | null
+		name?: string | null
+		id?: string | null
 	}
 
 	let {
@@ -24,7 +24,7 @@
 		onSelect = null,
 		name = null,
 		id = null
-	}: Props = $props();
+	}: Props = $props()
 
 	let isOpen = $state(false)
 	let isInput = $state(multiple)
@@ -34,7 +34,9 @@
 	let hoveredTag: string | undefined = $state()
 	let hoveredOption: { label: string; value: string } | undefined = $state()
 
-	let filteredOptions = $derived(options.filter((option) => option.label.toLowerCase().includes(inputValue.toLowerCase())))
+	let filteredOptions = $derived(
+		options.filter((option) => option.label.toLowerCase().includes(inputValue.toLowerCase()))
+	)
 
 	const [floatingRef, floatingContent] = createFloatingActions({
 		strategy: 'absolute',

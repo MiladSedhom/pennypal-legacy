@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { run } from 'svelte/legacy';
+	import { run } from 'svelte/legacy'
 
 	import { getContext } from 'svelte'
 	import type { Writable } from 'svelte/store'
 	import { slide } from 'svelte/transition'
 
 	interface Props {
-		open?: boolean;
-		header?: import('svelte').Snippet;
-		content?: import('svelte').Snippet;
+		open?: boolean
+		header?: import('svelte').Snippet
+		content?: import('svelte').Snippet
 	}
 
-	let { open = $bindable(false), header, content }: Props = $props();
+	let { open = $bindable(false), header, content }: Props = $props()
 	const id = crypto.randomUUID()
 
 	const colapse = getContext('colapse')
@@ -21,7 +21,7 @@
 	let isActive = $derived($activeItemId === id)
 	run(() => {
 		colapse && (open = isActive)
-	});
+	})
 
 	//function
 	const toggleOpen = () => {

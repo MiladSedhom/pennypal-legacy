@@ -8,10 +8,10 @@
 	import { setContext } from 'svelte'
 
 	interface Props {
-		form: any;
+		form: any
 	}
 
-	let { form = $bindable() }: Props = $props();
+	let { form = $bindable() }: Props = $props()
 	let loginModal = $state(false)
 	let signupModal = $state(false)
 

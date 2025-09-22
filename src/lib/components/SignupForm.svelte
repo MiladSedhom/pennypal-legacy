@@ -3,10 +3,10 @@
 	import AuthForm from './AuthForm.svelte'
 
 	interface Props {
-		form: any;
+		form: any
 	}
 
-	let { form }: Props = $props();
+	let { form }: Props = $props()
 	const showModal: (modal: 'login' | 'signup') => void = getContext('authModals')
 </script>
 

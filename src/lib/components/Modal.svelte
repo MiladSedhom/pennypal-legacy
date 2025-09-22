@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { createBubbler, stopPropagation } from 'svelte/legacy';
+	import { createBubbler, stopPropagation } from 'svelte/legacy'
 
-	const bubble = createBubbler();
+	const bubble = createBubbler()
 	import { trapFocus } from '$lib/actions/focusTrap'
 	import { portal } from '$lib/actions/portal'
 	import { fade, scale } from 'svelte/transition'
 
 	interface Props {
-		showModal?: boolean;
-		onClose?: (() => void) | undefined;
-		children?: import('svelte').Snippet;
+		showModal?: boolean
+		onClose?: (() => void) | undefined
+		children?: import('svelte').Snippet
 	}
 
-	let { showModal = $bindable(false), onClose = undefined, children }: Props = $props();
+	let { showModal = $bindable(false), onClose = undefined, children }: Props = $props()
 
 	function closeModal() {
 		showModal = false

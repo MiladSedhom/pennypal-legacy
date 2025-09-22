@@ -7,18 +7,13 @@
 	import { CalendarDate } from '@internationalized/date'
 
 	interface Props {
-		onSubmit?: Function | null;
-		action: string;
-		initialPaymentData?: any;
-		submitButtonText?: string;
+		onSubmit?: Function | null
+		action: string
+		initialPaymentData?: any
+		submitButtonText?: string
 	}
 
-	let {
-		onSubmit = null,
-		action,
-		initialPaymentData = undefined,
-		submitButtonText = 'Submit'
-	}: Props = $props();
+	let { onSubmit = null, action, initialPaymentData = undefined, submitButtonText = 'Submit' }: Props = $props()
 
 	let loading: boolean = $state(false)
 

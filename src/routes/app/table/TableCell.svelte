@@ -2,10 +2,10 @@
 	import tinycolor from 'tinycolor2'
 	import { onMount } from 'svelte'
 	interface Props {
-		children?: import('svelte').Snippet;
+		children?: import('svelte').Snippet
 	}
 
-	let { children }: Props = $props();
+	let { children }: Props = $props()
 
 	let cellRef: any = $state()
 	let textColor: any = $state()

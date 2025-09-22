@@ -1,7 +1,7 @@
 <script>
 	import Sidebar from './(components)/Sidebar.svelte'
 	/** @type {{children?: import('svelte').Snippet}} */
-	let { children } = $props();
+	let { children } = $props()
 </script>
 
 <div>

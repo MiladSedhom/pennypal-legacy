@@ -3,12 +3,12 @@
 	import type { SubmitFunction } from '@sveltejs/kit'
 
 	interface Props {
-		form: any;
-		action: any;
-		buttonText: any;
+		form: any
+		action: any
+		buttonText: any
 	}
 
-	let { form = $bindable(), action, buttonText }: Props = $props();
+	let { form = $bindable(), action, buttonText }: Props = $props()
 
 	let loading = $state(false)
 

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { createBubbler, stopPropagation, handlers } from 'svelte/legacy';
+	import { createBubbler, stopPropagation, handlers } from 'svelte/legacy'
 
-	const bubble = createBubbler();
+	const bubble = createBubbler()
 	import { enhance } from '$app/forms'
 	import type { Payment } from '@prisma/client'
 	import { fade } from 'svelte/transition'
@@ -9,12 +9,12 @@
 	import PaymentForm from './PaymentForm.svelte'
 
 	interface Props {
-		payment: Payment & { tags: string[] };
-		selected?: boolean;
-		onDelete: Function;
+		payment: Payment & { tags: string[] }
+		selected?: boolean
+		onDelete: Function
 	}
 
-	let { payment, selected = false, onDelete }: Props = $props();
+	let { payment, selected = false, onDelete }: Props = $props()
 
 	let isEditForm = $state(false)
 </script>
@@ -45,7 +45,10 @@
 			<form action="?/removePayment" method="post" use:enhance class="flex items-center justify-center">
 				<input type="hidden" name="id" value={payment.id} />
 				<button
-					onclick={handlers(onDelete(), stopPropagation(() => {}))}
+					onclick={handlers(
+						onDelete(),
+						stopPropagation(() => {})
+					)}
 					class="rounded-1 hover:bg-text group inline-block size-8 active:scale-95"
 				>
 					<div class="i-tabler-trash text-5 transition-transform-300 group-hover:(scale-105 text-red-600)"></div>

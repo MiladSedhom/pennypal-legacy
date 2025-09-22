@@ -4,23 +4,22 @@
 	import { fade } from 'svelte/transition'
 
 	interface Props {
-		label?: string;
-		value: DateValue;
+		label?: string
+		value: DateValue
 	}
 
-	let { label = 'Date', value = $bindable() }: Props = $props();
+	let { label = 'Date', value = $bindable() }: Props = $props()
 </script>
 
 <DatePicker.Root weekdayFormat="short" fixedWeeks={true} bind:value portal={null}>
 	<div class="flex w-full flex-col gap-1.5">
 		<DatePicker.Label class="text-3 text-text/90 block select-none ">{label}</DatePicker.Label>
 		<DatePicker.Input
-			
 			class="bg-fields interactions-ring rounded-1 outline-offset-3
 			flex h-12 w-full select-none items-center px-2 py-3 text-sm outline-2 outline-2  "
 		>
 			{#snippet children({ segments })}
-						{#each segments as { part, value }}
+				{#each segments as { part, value }}
 					<div class="inline-block select-none">
 						{#if part === 'literal'}
 							<DatePicker.Segment {part} class="p-1">
@@ -41,12 +40,12 @@
 				>
 					<div class="i-tabler-calendar text-6"></div>
 				</DatePicker.Trigger>
-								{/snippet}
-				</DatePicker.Input>
+			{/snippet}
+		</DatePicker.Input>
 		<DatePicker.Content sideOffset={6} transition={fade} class=" z-50">
-			<DatePicker.Calendar class="bg-bg rounded-2 border-grey-2 border p-4"  >
+			<DatePicker.Calendar class="bg-bg rounded-2 border-grey-2 border p-4">
 				{#snippet children({ months, weekdays })}
-								<DatePicker.Header class="flex items-center justify-between">
+					<DatePicker.Header class="flex items-center justify-between">
 						<DatePicker.PrevButton
 							class="rounded-1 bg-background-alt hover:bg-muted active:scale-98 inline-flex size-10 items-center justify-center transition-all"
 						>
@@ -94,8 +93,8 @@
 							</DatePicker.Grid>
 						{/each}
 					</div>
-											{/snippet}
-						</DatePicker.Calendar>
+				{/snippet}
+			</DatePicker.Calendar>
 		</DatePicker.Content>
 	</div>
 </DatePicker.Root>
