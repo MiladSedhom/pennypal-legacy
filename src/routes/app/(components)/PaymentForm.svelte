@@ -1,23 +1,32 @@
 <script lang="ts">
 	import { applyAction, enhance } from '$app/forms'
 	import type { SubmitFunction } from '../$types'
-	import { page } from '$app/stores'
+	import { page } from '$app/state'
 	import Select from '$lib/components/Select.svelte'
 	import DatePicker from './DatePicker.svelte'
 	import { CalendarDate } from '@internationalized/date'
 
-	export let onSubmit: Function | null = null
-	export let action: string
-	export let initialPaymentData: any = undefined
-	export let submitButtonText = 'Submit'
+	interface Props {
+		onSubmit?: Function | null;
+		action: string;
+		initialPaymentData?: any;
+		submitButtonText?: string;
+	}
 
-	let loading: boolean = false
+	let {
+		onSubmit = null,
+		action,
+		initialPaymentData = undefined,
+		submitButtonText = 'Submit'
+	}: Props = $props();
 
-	let selectedTags: string[] = initialPaymentData?.tags ?? []
-	const options = $page.data.tags.map((o: string) => ({ label: o, value: o }))
+	let loading: boolean = $state(false)
+
+	let selectedTags: string[] = $state(initialPaymentData?.tags ?? [])
+	const options = page.data.tags.map((o: string) => ({ label: o, value: o }))
 
 	let initialDate = initialPaymentData?.createdAt ?? new Date()
-	let dateValue = new CalendarDate(initialDate.getFullYear(), initialDate.getMonth() + 1, initialDate.getDate())
+	let dateValue = $state(new CalendarDate(initialDate.getFullYear(), initialDate.getMonth() + 1, initialDate.getDate()))
 
 	const submitter: SubmitFunction = async ({ formData }) => {
 		loading = true
@@ -31,7 +40,7 @@
 				onSubmit?.()
 			}
 			await update()
-			$page.form = {}
+			page.form = {}
 		}
 	}
 </script>
@@ -46,21 +55,21 @@
 		placeholder="amount"
 		value={initialPaymentData?.amount}
 	/>
-	{#if $page.form?.errors?.amount}
-		<p class="text-3 text-error">{$page.form.errors.amount}</p>
+	{#if page.form?.errors?.amount}
+		<p class="text-3 text-error">{page.form.errors.amount}</p>
 	{/if}
 	<div class="m-b-4"></div>
 
 	<label class="text-3 text-text/90 m-b-1.5 block select-none" for="tags">Tags</label>
 	<Select name="tags" id="tags" bind:value={selectedTags} multiple {options} />
-	{#if $page.form?.errors?.tags}
-		<div class="text-3 text-error">{$page.form.errors.tags[0]}</div>
+	{#if page.form?.errors?.tags}
+		<div class="text-3 text-error">{page.form.errors.tags[0]}</div>
 	{/if}
 	<div class="m-b-4"></div>
 
 	<DatePicker bind:value={dateValue} />
-	{#if $page.form?.errors?.date}
-		<div class="text-3 text-error">{$page.form.errors.date}</div>
+	{#if page.form?.errors?.date}
+		<div class="text-3 text-error">{page.form.errors.date}</div>
 	{/if}
 	<div class="m-b-4"></div>
 
@@ -70,9 +79,9 @@
 		name="note"
 		id="note"
 		value={initialPaymentData?.note ?? ''}
-	/>
-	{#if $page.form?.errors?.note}
-		<p class="text-3 text-error">{$page.form.errors.note}</p>
+	></textarea>
+	{#if page.form?.errors?.note}
+		<p class="text-3 text-error">{page.form.errors.note}</p>
 	{/if}
 	<div class="m-b-4"></div>
 

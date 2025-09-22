@@ -2,14 +2,18 @@
 	import Modal from '../lib/components/Modal.svelte'
 	import LoginForm from '$lib/components/LoginForm.svelte'
 	import SignupForm from '$lib/components/SignupForm.svelte'
-	import { page } from '$app/stores'
+	import { page } from '$app/state'
 	import DollarNotoEmoji from '$lib/components/svgs/DollarNotoEmoji.svelte'
 	import Header from '$lib/components/Header.svelte'
 	import { setContext } from 'svelte'
 
-	export let form
-	let loginModal = false
-	let signupModal = false
+	interface Props {
+		form: any;
+	}
+
+	let { form = $bindable() }: Props = $props();
+	let loginModal = $state(false)
+	let signupModal = $state(false)
 
 	function showModal(modal: 'login' | 'signup') {
 		form = null
@@ -40,8 +44,8 @@
 				A modern expense tracker, With an intuitive interface and powerful features, Take control over how you manage
 				your expenses
 			</p>
-			{#if !$page.data?.user}
-				<button class="rounded-1 bg-primary text-text-alt m-t-4 p-x-1 p-y-1" on:click={() => (signupModal = true)}
+			{#if !page.data?.user}
+				<button class="rounded-1 bg-primary text-text-alt m-t-4 p-x-1 p-y-1" onclick={() => (signupModal = true)}
 					>Get Started</button
 				>
 			{:else}

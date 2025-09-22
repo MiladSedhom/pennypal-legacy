@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/stores'
+	import { page } from '$app/state'
 	import AddPaymentForm from './PaymentForm.svelte'
 	import FiltersForm from './FiltersForm.svelte'
 	import Modal from '$lib/components/Modal.svelte'
@@ -10,8 +10,8 @@
 	const theme = themeSwitcher('theme')
 	const color = themeSwitcher('color', 'green')
 
-	let isFilters: boolean
-	let isAdd: boolean
+	let isFilters: boolean = $state()
+	let isAdd: boolean = $state()
 </script>
 
 <div class="border-bg border-r-solid h-auto sm:h-screen">
@@ -23,7 +23,7 @@
 				</a>
 			</span>
 			<div class="flex items-center gap-2">
-				<p class="text-3 text-text/90">{$page.data?.user?.username}</p>
+				<p class="text-3 text-text/90">{page.data?.user?.username}</p>
 
 				<DropdownMenu.Root>
 					<DropdownMenu.Trigger class="hover:bg-muted rounded-1 p-1">
@@ -101,14 +101,14 @@
 				</h3>
 
 				<FiltersForm />
-				<button class=" h-8 w-full sm:hidden" on:click={() => (isFilters = !isFilters)}>
+				<button class=" h-8 w-full sm:hidden" onclick={() => (isFilters = !isFilters)}>
 					<div class="i-tabler-caret-up text-6 m-a"></div>
 				</button>
 			</div>
 		{/key}
 		<button
 			class="rounded-50% m-r--2px bg-primary text-text-alt transition-duration-200 active:(scale-95 filter-brightness-85 ) hover:(translate-y--1 filter-brightness-110 ) border-body pos-fixed sm:(position-static border-none) bottom-12 right-4 z-30 size-12 shrink-0 translate-y-1 self-end justify-self-end border-2 shadow-lg transition-all"
-			on:click={() => {
+			onclick={() => {
 				isAdd = true
 			}}
 		>
@@ -135,18 +135,18 @@
 		<ul class="gap-2px p-b-2px h-42px flex w-full">
 			<li class="w-full">
 				<a
-					href={`/app${$page.url.search}`}
+					href={`/app${page.url.search}`}
 					class="h-40px text-3 fw-500 decoration-none grid w-full place-content-center p-1
-						{$page.route.id === '/app' ? 'bg-bg2 text-text/95 border-b-solid border-primary border-b-2' : 'bg-bg1 text-text/50'}"
+						{page.route.id === '/app' ? 'bg-bg2 text-text/95 border-b-solid border-primary border-b-2' : 'bg-bg1 text-text/50'}"
 				>
 					Payments view
 				</a>
 			</li>
 			<li class="w-full">
 				<a
-					href={`/app/graphs${$page.url.search}`}
+					href={`/app/graphs${page.url.search}`}
 					class="h-40px text-3 fw-500 decoration-none grid w-full place-content-center p-1
-						{$page.route.id === '/app/graphs'
+						{page.route.id === '/app/graphs'
 						? 'bg-bg2 text-text/95 border-b-solid border-primary border-b-2'
 						: 'bg-bg1 text-text/50'}"
 				>
@@ -155,9 +155,9 @@
 			</li>
 			<li class="w-full">
 				<a
-					href={`/app/table${$page.url.search}`}
+					href={`/app/table${page.url.search}`}
 					class="h-40px text-3 fw-500 decoration-none grid w-full place-content-center p-1
-							{$page.route.id === '/app/table'
+							{page.route.id === '/app/table'
 						? 'bg-bg2 text-text/95 border-b-solid border-primary border-b-2'
 						: 'bg-bg1 text-text/50'}"
 				>
