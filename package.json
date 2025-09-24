@@ -26,7 +26,6 @@
 		"prisma": "^6.15.0",
 		"svelte": "^5.0.0",
 		"svelte-check": "^4.0.0",
-		"sveltekit-search-params": "^2.1.1",
 		"tslib": "^2.4.1",
 		"typescript": "^5.5.0",
 		"unocss": "^0.61.5",
@@ -46,9 +45,10 @@
 		"bits-ui": "^0.21.12",
 		"chart.js": "^4.4.2",
 		"masonry-layout": "^4.2.2",
+		"runed": "^0.34.0",
 		"svelte-floating-ui": "^1.5.8",
 		"tinycolor2": "^1.6.0",
-		"zod": "^3.22.4",
+		"zod": "^4.1.11",
 		"zod-form-data": "^2.0.2"
 	}
 }
