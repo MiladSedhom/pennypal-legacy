@@ -1,47 +1,34 @@
 <script lang="ts">
 	import Select from '$lib/components/Select.svelte'
-	import { queryParameters, ssp } from 'sveltekit-search-params'
 	import { page } from '$app/state'
-	import { getFirstDayOfTheYear, getLastWeeksDate } from '$lib/utils'
-	import { CalendarDate } from '@internationalized/date'
+	import { getFirstDayOfTheYear } from '$lib/utils'
+	import { parseDate, type DateValue } from '@internationalized/date'
 	import DatePicker from './DatePicker.svelte'
-	import { persisted } from '$lib/stores/persist'
+	import { PersistedState } from 'runed'
+	import * as z from 'zod/mini'
 
-	const persistedFilters = persisted('filters', {} as Filters)
-
-	const filters = queryParameters({
-		startDate: ssp.string($persistedFilters?.startDate),
-		endDate: ssp.string($persistedFilters?.endDate),
-		sortBy: ssp.string($persistedFilters?.sortBy),
-		sortType: ssp.string($persistedFilters?.sortType)
+	const FiltersSchema = z.object({
+		startDate: z.custom<DateValue>(),
+		endDate: z.custom<DateValue>(),
+		sortBy: z.enum(['amount', 'date']),
+		sortType: z.enum(['asc', 'desc']),
+		tags: z.string()
 	})
+	type Filters = z.infer<typeof FiltersSchema>
 
-	filters.subscribe((v) => ($persistedFilters = v as Filters))
-
-	const initialStartDate = $filters.startDate ? new Date($filters.startDate) : getFirstDayOfTheYear()
-	const initialEndDate = $filters.endDate ? new Date($filters.endDate) : new Date()
-
-	let startDateValue = $state(
-		new CalendarDate(initialStartDate.getFullYear(), initialStartDate.getMonth() + 1, initialStartDate.getDate())
-	)
-	let endDateValue = $state(
-		new CalendarDate(initialEndDate.getFullYear(), initialEndDate.getMonth() + 1, initialEndDate.getDate())
-	)
-
-	$effect(() => {
-		$filters.startDate = startDateValue.toString()
-		$filters.endDate = endDateValue.toString()
+	const filters = new PersistedState<Filters>('filters', {
+		startDate: getFirstDayOfTheYear().toISOString(),
+		endDate: new Date().toISOString(),
+		sortBy: 'date',
+		sortType: 'desc',
+		tags: ''
 	})
 
 	const options = page.data.tags?.map((t: string) => ({ label: t, value: t })) || []
-	let selectedOptions: string[] = $state($filters.tags ? $filters.tags.split(',') : [])
+	let selectedOptions: string[] = $state(filters.current?.tags ? filters.current?.tags?.split(',') : [])
 
-	interface Filters {
-		startDate: string
-		endDate: string
-		sortBy: 'amount' | 'date'
-		sortType: 'asc' | 'desc'
-	}
+	let parsedStartDate = $derived(parseDate(filters.current.startDate))
+	let parsedEndDate = $derived(parseDate(filters.current.endDate))
 </script>
 
 <form action="filter">
@@ -53,16 +40,16 @@
 			{options}
 			placeholder="Pick tags to view..."
 			onSelect={() => {
-				$filters.tags = selectedOptions.toString()
+				filters.current.tags = selectedOptions.toString()
 			}}
 		/>
 	</div>
 
 	<div class="m-b-4">
-		<DatePicker label="Starting from" bind:value={startDateValue} />
+		<DatePicker label="Starting from" bind:value={parsedStartDate} />
 	</div>
 	<div class="m-b-4">
-		<DatePicker label="Until" bind:value={endDateValue} />
+		<DatePicker label="Until" bind:value={parsedEndDate} />
 	</div>
 
 	<div class="transition-all {page.route.id !== '/app' && 'pointer-events-none opacity-50 '}">
@@ -74,7 +61,7 @@
 		<span class="m-b-4 flex items-center justify-between gap-4">
 			<div class="w-[calc(100%-1rem-48px)] grow">
 				<Select
-					bind:value={$filters.sortBy}
+					bind:value={filters.current.sortBy}
 					options={[
 						{ label: 'Date', value: 'date' },
 						{ label: 'Amount', value: 'amount' }
@@ -86,13 +73,14 @@
 				class="bg-fields hover:bg-muted active:bg-primary transition-duration-200 hover:scale-103 active:scale-97 rounded-1 h-12 w-12 shrink-0 transition-all"
 				type="button"
 				title="Sort type"
+				aria-label="toggle sort type"
 				onclick={() => {
-					if (!$filters.sortType) {
-						$filters.sortType = 'asc'
+					if (!filters.current.sortType) {
+						filters.current.sortType = 'asc'
 						return
 					}
-					if ($filters.sortType === 'asc') $filters.sortType = 'desc'
-					else if ($filters.sortType === 'desc') $filters.sortType = 'asc'
+					if (filters.current.sortType === 'asc') filters.current.sortType = 'desc'
+					else if (filters.current.sortType === 'desc') filters.current.sortType = 'asc'
 				}}
 			>
 				<div class="i-tabler-arrows-sort text-5 text-text"></div>
